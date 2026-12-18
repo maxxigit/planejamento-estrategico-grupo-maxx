@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: grupomaxx-plan-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-grupo_maxx_plan}
+      POSTGRES_USER: ${POSTGRES_USER:-maxx_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-Maxx2027Segura!}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata_grupo_maxx:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-maxx_admin} -d ${POSTGRES_DB:-grupo_maxx_plan}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: grupomaxx-plan-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-maxx_admin}:${POSTGRES_PASSWORD:-Maxx2027Segura!}@db:5432/${POSTGRES_DB:-grupo_maxx_plan}
+      JWT_SECRET: ${JWT_SECRET:-troque-esta-chave-em-producao-grupo-maxx}
+      AI_PROVIDER: ${AI_PROVIDER:-none}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: grupomaxx-plan-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "0.0.0.0:${APP_PORT:-8080}:80"
+
+volumes:
+  pgdata_grupo_maxx:

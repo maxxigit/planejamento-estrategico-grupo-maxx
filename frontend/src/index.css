@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    background-color: #111111;
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  .maxx-card {
+    @apply bg-[#1B1B1B] border border-[#333333] rounded-xl p-5 shadow-lg;
+  }
+
+  .maxx-input {
+    @apply w-full min-w-0 bg-[#111111] border border-[#333333] rounded-lg px-3 py-2 text-sm text-white placeholder-[#808080] focus:outline-none focus:border-[#F37021] focus:ring-1 focus:ring-[#F37021] transition;
+  }
+
+  .maxx-textarea {
+    @apply w-full min-w-0 bg-[#111111] border border-[#333333] rounded-lg px-3 py-2 text-xs text-white placeholder-[#808080] focus:outline-none focus:border-[#F37021] focus:ring-1 focus:ring-[#F37021] transition resize-y overflow-y-auto leading-relaxed;
+  }
+
+  .maxx-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#F37021] hover:bg-[#D95E14] text-white font-semibold px-5 py-2.5 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .maxx-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#333333] hover:bg-[#444444] text-white font-medium px-4 py-2 rounded-lg border border-[#444444] transition;
+  }
+
+  .maxx-badge-orange {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F37021]/15 text-[#F37021] border border-[#F37021]/40;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F37021;
+}
