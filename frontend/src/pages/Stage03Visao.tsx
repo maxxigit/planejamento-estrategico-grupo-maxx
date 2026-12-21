@@ -96,14 +96,14 @@ export function Stage03Visao({
 
           <div className="lg:col-span-2">
             <FieldLabel
-              label="Propósito (opcional)"
+              label="Propósito"
               help="Impacto mais amplo que a empresa gera na sociedade, clientes e colaboradores."
               onAskAi={onAskAi}
             />
             <textarea
               rows={2}
               className="maxx-textarea min-h-[58px]"
-              placeholder="Opcional: causa maior que move o negócio..."
+              placeholder="Causa maior que move o negócio..."
               value={form.purpose || ''}
               onChange={(e) => update('purpose', e.target.value)}
             />
